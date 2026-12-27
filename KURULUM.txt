@@ -1,0 +1,16 @@
+﻿KriptoChat - Kurulum ve çalıştırma
+
+Gereksinimler: Windows, Python 3.13, çalışan bir PostgreSQL sunucusu.
+
+    py -3.13 -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    .\.venv\Scripts\python.exe scripts/setup_db.py
+
+Kurulum betiği, yerel PostgreSQL postgres kullanıcısının parolasını ister.
+Ardından sırasıyla sunucuyu_baslat.bat ve istemciyi_baslat.bat dosyalarını açın.
+Üç deneme hesabı oluşturup aynı pencerede hesaplar arasında sırayla geçiş yapabilirsiniz.
+
+Testleri çalıştırmak için PostgreSQL kurulumu tamamlandıktan sonra:
+
+    $env:PYTHONUTF8 = '1'
+    .\.venv\Scripts\python.exe -m unittest discover -s tests -t . -v
